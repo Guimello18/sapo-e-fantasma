@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O sapo e o fantasma</title>
+<meta name="claude:search" content="Joguinho de terror leve para celular. A pessoa explora três cômodos escuros com uma lanterna, pede dicas a um sapo de laço laranja, acha os pedaços de um coração partido e espanta um fantasma atrapalhado. No final, lê um pedido de desculpas. Visual de desenho animado noturno, estilo procure os objetos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Creepster&display=swap">
+<style>
+:root{color-scheme:dark;--noite:#150d1f;--creme:#fff1e2;--tinta:#3b1230}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--noite);color:var(--creme);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow:hidden}
+main{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;position:relative}
+#fala{margin:14px 16px 10px;padding:8px 18px;min-height:66px;display:grid;place-items:center;text-align:center;background:var(--creme);color:var(--tinta);border-radius:20px;font-weight:700;font-size:18px;line-height:1.25}
+#palco{flex:1 1 0;min-height:130px;width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+#painel{background:#2b1638;padding:16px 20px max(18px,env(safe-area-inset-bottom));text-align:center}
+section{display:none}
+body[data-s=inicio] #inicio,body[data-s=jogo] #jogo,body[data-s=pergunta] #pergunta,body[data-s=carta] #carta{display:block}
+body[data-s=carta] #painel{flex:0 1 auto;max-height:68%;overflow-y:auto;background:var(--creme);color:var(--tinta);text-align:left;border-radius:26px 26px 0 0}
+h1{margin:0 0 4px;font:400 42px/1.05 Creepster,"Baloo 2",sans-serif;color:#ffb13d}
+h2{margin:0 0 6px;font-weight:800;font-size:27px;line-height:1.05}
+p{margin:0 0 12px}
+button{font:700 18px/1.2 "Baloo 2",system-ui,sans-serif;min-height:48px;padding:10px 22px;border:0;border-radius:16px;background:#ffb13d;color:var(--tinta);cursor:pointer}
+button:active{transform:translateY(2px)}
+button:focus-visible,#palco:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#carta button:focus-visible{outline-color:#e5305f;outline-offset:3px}
+.dupla{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#foge{transition:transform .16s;background:#ffd3dc}
+.placar{display:flex;align-items:center;gap:14px;text-align:left}
+.placar p{margin:0;flex:1}.placar svg{width:56px;flex:none}
+#som{background:#4a2b5c;color:var(--creme);font-size:15px;padding:8px 14px}
+#resp{margin:14px 0 0;font-weight:700}#resp:empty{display:none}
+#susto g{animation:bu .3s ease-out}
+@keyframes bu{from{transform:scale(.2)}to{transform:scale(1)}}
+.olhinho{animation:pisca 3s infinite}@keyframes pisca{0%,92%,100%{opacity:1}96%{opacity:0}}
+.chuva{animation:cai 3.5s linear infinite}@keyframes cai{from{transform:translateY(-80px)}to{transform:translateY(720px)}}
+@media(prefers-reduced-motion:reduce){.chuva,.olhinho,#susto g{animation:none}#foge{transition:none}}
+</style></head>
+<body data-s="inicio"><main>
+<div id="fala" aria-live="polite">Dizem que um fantasma arrependido mora aqui...</div>
+<svg id="palco" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax slice" tabindex="0" role="application" aria-label="Cômodo escuro. Arraste para mover a lanterna e toque nos pedaços de coração. No teclado: setas e espaço.">
+ <defs><path id="cor" d="M0 12C-6-8-34-6-30 16-27 32-8 42 0 52 8 42 27 32 30 16 34-6 6-8 0 12Z"/>
+ <path id="p0" d="M0 12C-6-8-34-6-30 16-27 32-8 42 0 52l-6-15 9-9-8-8Z"/><path id="p1" d="M0 12C6-8 34-6 30 16 27 32 8 42 0 52l-6-15 9-9-8-8Z"/>
+ <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="200" cy="300" r="125"><stop offset=".25" stop-color="#ffdf8a" stop-opacity=".1"/><stop offset=".62" stop-color="#150d1f" stop-opacity=".4"/><stop offset="1" stop-color="#0d0714" stop-opacity=".95"/></radialGradient>
+ <g id="sapo"><ellipse rx="30" ry="5" fill="#000" opacity=".3"/><path d="M-30-2q-8-20 10-24l8 24ZM30-2q8-20-10-24l-8 24Z" fill="#3f8f3a"/><ellipse cy="-17" rx="22" ry="17" fill="#62b84a"/><ellipse cy="-13" rx="13" ry="12" fill="#d6efa4"/><path d="M-12 0h-12M12 0h12" stroke="#62b84a" stroke-width="6" stroke-linecap="round"/><ellipse cy="-38" rx="27" ry="17" fill="#6cc653"/><circle cx="-15" cy="-53" r="11" fill="#6cc653"/><circle cx="15" cy="-53" r="11" fill="#6cc653"/><circle cx="-15" cy="-54" r="7.5" fill="#fff"/><circle cx="15" cy="-54" r="7.5" fill="#fff"/><circle cx="-14" cy="-53" r="4"/><circle cx="14" cy="-53" r="4"/><path d="M-16-36q16 12 32 0" stroke="#23502a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-36" r="4" fill="#ff9d5c"/><circle cx="20" cy="-36" r="4" fill="#ff9d5c"/><path d="M0-20l-15-8v16ZM0-20l15-8v16Z" fill="#ff7a1a"/><circle cy="-20" r="4" fill="#c9530a"/></g>
+ <g id="lencol"><ellipse cy="112" rx="60" ry="9" fill="#000" opacity=".35"/><path d="M-36 110q2-18 22-16h10v16ZM36 110q-2-18-22-16H4v16Z" fill="#fff"/><path d="M-36 106h32M4 106h32" stroke="#ff7a1a" stroke-width="4"/>
+  <path d="M-62 96q8-28 8-100 0-76 54-76t54 76q0 72 8 100-12 8-22-2-12 12-22 0-10 12-20 0-10 12-20 0-12 10-20 0-10 10-20 2Z" fill="#e9e6f5"/><path d="M18-76q36 10 36 72 0 72 8 100-12 8-22-2 2-130-22-170Z" fill="#c2bbdd"/>
+  <ellipse cx="-18" cy="-28" rx="11" ry="15" fill="#23142e"/><ellipse cx="20" cy="-28" rx="11" ry="15" fill="#23142e"/><circle cx="-15" cy="-32" r="4" fill="#fff"/><circle cx="23" cy="-32" r="4" fill="#fff"/><ellipse cx="1" cy="4" rx="9" ry="12" fill="#23142e"/></g></defs>
+ <g id="sala"></g><g id="fant"></g>
+ <g id="gui" visibility="hidden" transform="translate(200 0)"><ellipse cy="522" rx="62" ry="11" fill="#3b1230" opacity=".35"/>
+  <g id="corpo">
+  <path d="M-24 450v64M24 450v64" stroke="#2d3f78" stroke-width="30"/><path d="M-44 520q2-18 24-16h14v16ZM44 520q-2-18-24-16H6v16Z" fill="#fff"/>
+  <path d="M-46 472v-62q0-44 46-44t46 44v62Z" fill="#ff8a2b"/><path d="M12 368q34 6 34 42v62H20Z" fill="#d9620f"/>
+  <path d="M-42 396q-24 30-4 46M42 396q24 30 4 46" stroke="#ff8a2b" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <g transform="rotate(-3 0 440)"><rect x="-52" y="414" width="104" height="46" rx="5" fill="#e0ab6b"/><path d="M-52 452h104v3q0 5-5 5h-94q-5 0-5-5Z" fill="#bd8445"/><text id="placa" y="443" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="20" fill="#3b1230">FOI MAL</text></g>
+  <circle cx="-50" cy="440" r="10" fill="#f0b48a"/><circle cx="50" cy="440" r="10" fill="#f0b48a"/>
+  <rect x="-12" y="350" width="24" height="26" rx="10" fill="#d8946a"/>
+  <circle cx="-54" cy="308" r="11" fill="#f0b48a"/><circle cx="54" cy="308" r="11" fill="#d8946a"/>
+  <rect x="-54" y="248" width="108" height="112" rx="50" fill="#f0b48a"/>
+  <path d="M-57 300q-8-66 56-66 66 0 58 66-12-4-16-26-30 10-62-6-26 8-36 32Z" fill="#4a2618"/>
+ <path d="M-59 288q-2-56 59-56t59 56q-59-20-118 0Z" fill="#62b84a"/><path d="M30 239q28 14 29 49-13-5-26-7 6-22-3-42Z" fill="#3f8f3a"/><circle cx="-28" cy="234" r="17" fill="#62b84a"/><circle cx="28" cy="234" r="17" fill="#62b84a"/><circle cx="-28" cy="233" r="11" fill="#fff"/><circle cx="28" cy="233" r="11" fill="#fff"/><circle cx="-26" cy="235" r="6" fill="#23142e"/><circle cx="26" cy="235" r="6" fill="#23142e"/><path d="M-16 258q16 10 32 0" stroke="#23502a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M-34 294l20-7M34 294l-20-7" id="sobr" stroke="#4a2618" stroke-width="5" stroke-linecap="round"/>
+  <g id="olhos"><circle cx="-22" cy="308" r="10" fill="#fff"/><circle cx="22" cy="308" r="10" fill="#fff"/><circle cx="-21" cy="311" r="6" fill="#3b1230"/><circle cx="21" cy="311" r="6" fill="#3b1230"/></g>
+  <path id="boca" d="M-14 342q14-14 28 0" stroke="#3b1230" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path id="lagrima" d="M-34 320q-8 13 0 15 8-2 0-15Z" fill="#8fdcff"/>
+  </g></g>
+
+ <rect id="escuro" x="-800" y="-900" width="2000" height="1500" fill="url(#luz)"/>
+ <g id="olhar"></g><g id="susto"></g><g id="chuva"></g>
+</svg>
+<div id="painel">
+ <section id="inicio"><h1>O sapo e o fantasma</h1><p>Tem 6 pedaços de um coração partido no escuro. Se travar, procura o sapo, Pam: ele dá dica.</p><button id="comecar">Entrar na casa</button></section>
+ <section id="jogo"><div class="placar"><svg viewBox="-36 -8 72 64" aria-hidden="true"><clipPath id="c"><use href="#cor"/></clipPath><use href="#cor" fill="#4a2b5c"/><g clip-path="url(#c)"><rect id="nivel" x="-36" y="54" width="72" height="64" fill="#ff8a2b"/></g></svg><p><b id="conta">0 de 6 pedaços</b><br><span id="onde"></span></p><button id="som" aria-pressed="true">Som ligado</button></div></section>
+ <section id="pergunta"><h2>Quem estava errado?</h2><p>O fantasma exige a verdade.</p><div class="dupla"><button id="certo">O Gui</button><button id="foge">A Pam</button></div></section>
+ <section id="carta"><h2 id="titulo"></h2><div id="texto"></div><div class="dupla"><button id="abraco">Aceito um abraço</button><button id="brava">Ainda tô chateada</button></div><p id="resp" aria-live="polite"></p></section>
+</div></main>
+<script>{
+// ====== GUI, EDITE AQUI A SUA CARTA ======
+const CARTA={
+ titulo:'Pam, me desculpa.',
+ texto:[
+  'O joguinho é bobo, mas o pedido é sério. Eu fiz besteira e te magoei. A culpa foi minha.',
+  'Você tem todo o direito de estar chateada. Quando quiser falar, eu vou te ouvir até o fim, sem ficar me defendendo.',
+  'Eu te amo. O que eu mais quero agora é que você fique bem.'],
+ assinatura:'Gui'
+};
+// =========================================
+const $=i=>document.getElementById(i),B=document.body,calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fundo=(parede,listra,chao,tapete)=>`<rect x="-800" y="-900" width="2000" height="1460" fill="${parede}"/>${Array.from({length:26},(_,i)=>`<rect x="${-600+i*64}" y="-900" width="26" height="1340" fill="${listra}"/>`).join('')}<rect x="-800" y="440" width="2000" height="130" fill="${chao}"/><rect x="-800" y="432" width="2000" height="12" fill="#e8c9a0"/><ellipse cx="200" cy="520" rx="175" ry="26" fill="${tapete}"/>`;
+const teia='<path d="M0 0l90 20M0 0l62 62M0 0l20 90M50 11Q44 30 34 34 28 44 11 50M78 17Q68 46 54 54 44 68 17 78" stroke="#e9e6f5" stroke-width="2" fill="none" opacity=".7"/>';
+// f = piada ao tocar no objeto
+const SALAS=[
+{nome:'Corredor',oi:'O corredor. Ouviu isso? Foi um passo ou um croac?',p:[[318,428,'no pé do relógio'],[112,196,'grudado no quadro']],desenho:fundo('#34636a','#2c565d','#5a3327','#a3403f')+teia+
+ `<g data-f="O quadro tá te olhando. Ele também acha que a culpa é do Gui."><rect x="66" y="92" width="112" height="140" rx="6" fill="#c98a35"/><rect x="78" y="104" width="88" height="116" fill="#4a2b3c"/><path d="M84 220q4-44 38-44t38 44Z" fill="#23142e"/><rect x="99" y="126" width="46" height="60" rx="22" fill="#d9c7a6"/><path d="M96 148q0-32 26-32t26 32q-26-14-52 0Z" fill="#8b8494"/><circle cx="112" cy="154" r="7" fill="#fff"/><circle cx="133" cy="154" r="7" fill="#fff"/><g class="segue"><circle cx="112" cy="154" r="3.5"/><circle cx="133" cy="154" r="3.5"/></g><path d="M114 174h17" stroke="#3b1230" stroke-width="3"/></g>
+ <g data-f="O relógio parou na hora da besteira."><path d="M246 440V190q0-40 37-40t37 40v250Z" fill="#7b4426"/><circle cx="283" cy="196" r="26" fill="#fff1e2"/><path d="M283 196v-17M283 196l12 7" stroke="#3b1230" stroke-width="4" stroke-linecap="round"/><rect x="262" y="240" width="42" height="160" rx="6" fill="#3d1f14"/><path d="M283 240v104" stroke="#ffb13d" stroke-width="4"/><circle cx="283" cy="352" r="14" fill="#ffb13d"/></g>
+ <g data-f="Um vaso. Só um vaso. Por enquanto."><path d="M90 440q-24-40 0-66h32q24 26 0 66Z" fill="#b4557a"/><path d="M106 374q-6-60-34-74M106 374q2-60 12-86M106 374q10-40 36-52" stroke="#5c8a4b" stroke-width="6" fill="none"/></g><g class="sapo" data-sapo="1"><use href="#sapo" transform="translate(196 506) scale(1)"/></g>`},
+{nome:'Cozinha',oi:'A cozinha. Alguém comeu o doce e deixou a culpa.',p:[[204,352,'em cima da mesa'],[60,470,'no chão, na frente da geladeira']],desenho:fundo('#7a3b4e','#6d3345','#3c3a52','#5b5878')+
+ `<g><rect x="146" y="86" width="118" height="126" rx="8" fill="#e8c9a0"/><rect x="156" y="96" width="98" height="106" fill="#1d2b52"/><circle cx="222" cy="130" r="20" fill="#fff3c4"/><path d="M176 160q10-12 18 0 8-12 18 0-8 0-18 9-10-9-18-9Z" fill="#0d0714"/><path d="M205 96v106M156 149h98" stroke="#e8c9a0" stroke-width="6"/></g>
+ <g data-f="Dentro da geladeira: meio limão e um pedido de desculpas."><rect x="20" y="180" width="108" height="262" rx="12" fill="#d7e3e0"/><path d="M20 270h108" stroke="#8aa5a2" stroke-width="5"/><path d="M112 204v44M112 290v60" stroke="#8aa5a2" stroke-width="8" stroke-linecap="round"/><rect x="40" y="206" width="36" height="30" fill="#ffd35c" transform="rotate(-6 58 220)"/></g>
+ <g data-f="A panela borbulha sozinha. Cheira a brigadeiro."><rect x="274" y="310" width="110" height="132" rx="8" fill="#2a2638"/><rect x="290" y="346" width="78" height="62" rx="6" fill="#ff8a3c"/><path d="M290 408q10-30 20-10 10-34 22-8 10-24 36 18Z" fill="#ffd35c"/><path d="M296 268h66v34q0 10-10 10h-46q-10 0-10-10Z" fill="#8f97ab"/><path d="M288 266h82" stroke="#c3cada" stroke-width="8" stroke-linecap="round"/><circle cx="318" cy="250" r="8" fill="#8b5a3c"/><circle cx="338" cy="242" r="6" fill="#8b5a3c"/></g>
+ <g data-f="Debaixo da toalha não tem nada. Você teve coragem de olhar, hein."><path d="M150 384h108l10 92q-12 10-21 0-11 10-21 0-11 10-22 0-11 10-21 0-11 10-21 0-11 10-22 0Z" fill="#fff1e2"/><path d="M150 384h108l3 22H147Z" fill="#ff7a1a"/></g><g class="sapo" data-sapo="1"><use href="#sapo" transform="translate(74 181) scale(0.9)"/></g>`},
+{nome:'Quarto',oi:'O quarto. O lençol da cama sumiu. Estranho...',p:[[352,206,'lá no alto do guarda-roupa'],[150,478,'embaixo da cama']],desenho:fundo('#454a86','#3c4177','#4f2d3f','#7d3f6b')+teia+
+ `<g data-f="O guarda-roupa rangeu. Era só uma meia perdida desde 2019."><rect x="266" y="150" width="122" height="292" rx="8" fill="#7b4426"/><rect x="276" y="162" width="48" height="268" rx="4" fill="#5c301a"/><rect x="330" y="162" width="48" height="268" rx="4" fill="#23142e"/><circle cx="316" cy="300" r="5" fill="#ffb13d"/><g class="olhinho"><circle cx="346" cy="342" r="5" fill="#ffd35c"/><circle cx="362" cy="342" r="5" fill="#ffd35c"/></g></g>
+ <g data-f="Cadê o lençol dessa cama? Tem alguém usando."><path d="M10 450V300q0-24 24-24h12v174Z" fill="#8c5230"/><rect x="28" y="370" width="214" height="58" rx="12" fill="#d8d2ea"/><rect x="28" y="404" width="214" height="36" fill="#8c5230"/><path d="M34 438v36M232 438v36" stroke="#5c301a" stroke-width="14"/><rect x="48" y="344" width="68" height="36" rx="16" fill="#fff"/></g>
+ <g class="sapo" data-sapo="1"><use href="#sapo" transform="translate(186 374) scale(0.95)"/></g>
+ <g><rect x="90" y="110" width="100" height="100" rx="50" fill="#e8c9a0"/><circle cx="140" cy="160" r="42" fill="#1d2b52"/><circle cx="152" cy="150" r="17" fill="#fff3c4"/><path d="M140 118v84M98 160h84" stroke="#e8c9a0" stroke-width="5"/></g>`}];
+const LUGARES=[[70,330],[210,300],[330,330],[205,400]];
+const foge_=['Ai, meu olho! Abaixa esse farol!','Buu... tá bom, tô indo.','Como você me achou?','Essa lanterna não é justa.'];
+const bus=['BUUU! ...te assustei? Desculpa.','BUUU! Desculpa, é costume.','BUUU! Pisei no lençol.'];
+const achou=['Um pedaço do coração! Tá meio amassado, mas serve.','Achou! Esse tava morrendo de saudade.','Mais um. O fantasma suspirou.','Achou! Ouviu um "foi mal" vindo da parede?','Esse caiu quando ele percebeu a besteira.','O último pedaço!'];
+const fugas=['Epa, o fantasma não acreditou.','Esse botão é assombrado.','Nem adianta, ele corre.','A resposta tá do outro lado, ó.'];
+let sala=0,n=0,nf=0,nb=0,fug=0,lx=200,ly=300,fan=null,prox=0,antes=0,parado=true,som=true,ac,bate=0;
+const diz=s=>$('fala').textContent=s,tela=s=>B.dataset.s=s;
+$('titulo').textContent=CARTA.titulo;
+[...CARTA.texto,CARTA.assinatura].forEach((s,i,a)=>{const p=document.createElement('p');p.textContent=s;if(i==a.length-1)p.style.fontWeight=800;$('texto').append(p)});
+function nota(f,g,dur,vol,tipo='sine',at=0){if(!ac||!som)return;const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.type=tipo;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(g,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+dur)}
+function luz(){$('luz').setAttribute('cx',lx);$('luz').setAttribute('cy',ly);
+ document.querySelectorAll('.segue').forEach(e=>{const a=Math.atan2(ly-154,lx-122);e.setAttribute('transform',`translate(${Math.cos(a)*3.5} ${Math.sin(a)*3.5})`)})}
+function entra(i){sala=i;const s=SALAS[i];
+ $('sala').innerHTML=s.desenho+s.p.map(([x,y,dica],k)=>`<g class="peca" data-dica="${dica}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y-16}) rotate(${k?-18:16}) scale(.72)"><use href="#p${k}" fill="#ff8a2b" stroke="#fff1e2" stroke-width="3"/></g>`).join('');
+ $('onde').textContent=s.nome;diz(s.oi);some();prox=performance.now()+4500;parado=false;luz()}
+function some(){fan=null;$('fant').innerHTML=$('olhar').innerHTML=''}
+function aparece(a){const op=LUGARES.filter(([x,y])=>Math.hypot(x-lx,y-ly)>130),[x,y]=op[Math.random()*op.length|0]||LUGARES[0];
+ fan={x,y,ate:a+6500,visto:0};
+ $('fant').innerHTML=`<use href="#lencol" transform="translate(${x} ${y+20}) scale(.75)"/>`;
+ $('olhar').innerHTML=`<g class="olhinho" fill="#ffd35c"><circle cx="${x-13}" cy="${y-1}" r="5"/><circle cx="${x+15}" cy="${y-1}" r="5"/></g>`;
+ diz('Tem dois olhos no escuro. Aponta a lanterna!');nota(180,120,.9,.05,'triangle')}
+function assusta(a){some();parado=true;diz(bus[nb++%3]);nota(260,520,.35,.09,'triangle');nota(520,170,.6,.08,'triangle',.35);
+ $('susto').innerHTML='<rect x="-800" y="-900" width="2000" height="1500" fill="#150d1f" opacity=".8"/><svg x="0" y="60" width="400" height="500" viewBox="-100 -110 200 250" overflow="visible"><g><use href="#lencol"/></g></svg>';
+ setTimeout(()=>{$('susto').innerHTML='';parado=false;prox=performance.now()+9000},1700)}
+function quadro(a){const d=Math.min(50,a-antes);antes=a;
+ if(B.dataset.s=='jogo'&&!parado){
+  if(a>bate){bate=a+(fan?620:1250);nota(62,38,.16,.3);nota(56,34,.16,.22,'sine',.2)}
+  if(!fan&&a>prox)aparece(a);
+  else if(fan){if(Math.hypot(fan.x-lx,fan.y-ly)<75)fan.visto+=d;
+   if(fan.visto>450){some();diz(foge_[nf++%4]);nota(500,900,.25,.06);prox=a+7000}
+   else if(a>fan.ate)assusta(a)}}
+ requestAnimationFrame(quadro)}
+function toca(alvo){if(B.dataset.s!='jogo'||parado)return;
+ const sp=alvo?.closest?.('[data-sapo]');
+ const p=[...document.querySelectorAll('.peca')].find(e=>Math.hypot(e.dataset.x-lx,e.dataset.y-ly)<36);
+ if(!p&&sp){const q=document.querySelector('.peca');nota(150,95,.13,.12,'sawtooth');nota(170,90,.2,.12,'sawtooth',.17);return diz(`Croac! Tem um pedaço ${q.dataset.dica}.`)}
+ if(!p){const o=alvo?.closest?.('[data-f]');if(o&&!fan)diz(o.dataset.f);return}
+ p.remove();n++;diz(achou[n-1]);nota(520,530,.18,.09);nota(780,790,.3,.09,'sine',.14);
+ $('conta').textContent=`${n} de 6 pedaços`;$('nivel').setAttribute('y',54-n/6*62);
+ if(!document.querySelector('.peca')){parado=true;some();setTimeout(()=>sala<2?entra(sala+1):final(),1900)}}
+function final(){$('fant').innerHTML='<use href="#lencol" transform="translate(200 405)scale(1.08)"/>';lx=200;ly=360;luz();diz('Espera. Esse fantasma usa tênis?');nota(180,120,.9,.05,'triangle');
+ setTimeout(()=>{$('escuro').setAttribute('visibility','hidden');document.querySelector('.sapo').remove();$('fant').innerHTML='<use href="#sapo" transform="translate(306 522)"/>';$('gui').setAttribute('visibility','visible');diz('Era eu o tempo todo. De gorro de sapo e tudo.');nota(520,780,.3,.08)},2300);
+ setTimeout(()=>{tela('pergunta');diz('Antes de eu me explicar, uma pergunta.')},5000)}
+const ponto=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('palco').getScreenCTM().inverse());lx=p.x;ly=p.y;luz()};
+$('palco').addEventListener('pointermove',e=>{if(B.dataset.s=='jogo'&&!parado)ponto(e)});
+$('palco').addEventListener('pointerdown',e=>{if(B.dataset.s!='jogo'||parado)return;ponto(e);$('escuro').style.pointerEvents='none';toca(document.elementFromPoint(e.clientX,e.clientY))});
+$('palco').addEventListener('keydown',e=>{const v={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[e.key];
+ if(v&&!parado){e.preventDefault();lx=Math.max(10,Math.min(390,lx+v[0]));ly=Math.max(10,Math.min(550,ly+v[1]));luz()}
+ if(e.key==' '||e.key=='Enter'){e.preventDefault();toca()}});
+$('comecar').onclick=e=>{try{ac=new(window.AudioContext||webkitAudioContext)();ac.resume()}catch{}tela('jogo');entra(0);if(!e.detail)$('palco').focus({preventScroll:true})};
+$('som').onclick=()=>{som=!som;$('som').textContent=som?'Som ligado':'Som mudo';$('som').setAttribute('aria-pressed',som)};
+function foge(e){e.preventDefault();if(fug>=5)return;
+ const [a,b]=[[-70,-95],[10,-150],[-150,-120],[0,-60]][fug%4];
+ $('foge').style.transform=`translate(${a}px,${b}px)`;diz(fugas[fug++%4]);
+ if(fug>=5){$('foge').style.transform='';$('foge').textContent='O Gui também';setTimeout(()=>$('foge').dataset.ok=1,450);diz('Pronto, agora os dois botões estão certos.')}}
+$('foge').addEventListener('pointerdown',e=>{if(!$('foge').dataset.ok)foge(e)});
+$('foge').onclick=e=>{if($('foge').dataset.ok)return carta();if(e.detail==0)foge(e)};
+function carta(){tela('carta');$('palco').setAttribute('viewBox','0 196 400 344');$('palco').setAttribute('preserveAspectRatio','xMidYMax meet');$('placa').textContent='TE AMO';diz('Resposta certa. Agora lê aqui embaixo, por favor.');$('painel').scrollTop=0}
+$('certo').onclick=carta;
+function resp(s,f){$('resp').textContent=s;diz(f);$('resp').scrollIntoView({block:'nearest'})}
+$('abraco').onclick=()=>{$('lagrima').setAttribute('visibility','hidden');$('boca').setAttribute('d','M-17 334q17 18 34 0');resp('Vale um abraço bem demorado. Manda um print dessa tela pra ele que ele vem cobrar.','Eu tô indo! O sapo vai junto.');
+ $('chuva').innerHTML=Array.from({length:12},(_,i)=>`<g class="chuva" style="animation-delay:${-i*.83%3.5}s"><use href="#cor" transform="translate(${30+i*31} ${calmo?240+i*71%220:0}) scale(${.35+i%3*.15})" fill="${i%2?'#ff8a2b':'#fff1e2'}"/></g>`).join('')};
+$('brava').onclick=()=>{$('chuva').innerHTML='';resp('Tá tudo bem ficar chateada. Leva o tempo que precisar, sem pressão.','Eu entendo. Vou estar aqui.')};
+$('sala').innerHTML=SALAS[0].desenho;$('fant').innerHTML='<use href="#lencol" transform="translate(200 405)"/><use href="#sapo" transform="translate(292 516)"/>';lx=225;ly=400;luz();requestAnimationFrame(quadro);
+}</script></body></html>
